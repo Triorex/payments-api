@@ -2,7 +2,7 @@
 # Builder has pip and a shell; the runtime image has neither, runs as nonroot (65532),
 # and ships near-zero known CVEs. Bases are pinned by digest; Dependabot (docker) updates them.
 
-FROM cgr.dev/chainguard/python:latest-dev@sha256:768ee36ee9f4b8c882634c07d0b889425bc8e100886a3f742b83b1c647cc2d4b AS builder
+FROM cgr.dev/chainguard/python:latest-dev@sha256:79cf63d11b9c9b0858e6b73eeff5a80d258ee590b99407cb4dd4690a90b257fc AS builder
 ENV PYTHONDONTWRITEBYTECODE=1 PIP_DISABLE_PIP_VERSION_CHECK=1 PIP_NO_CACHE_DIR=1
 WORKDIR /app
 RUN python -m venv /app/venv
@@ -13,7 +13,7 @@ RUN /app/venv/bin/pip install --require-hashes --no-deps -r requirements.txt \
 # The runtime never installs packages, so pip (and the setuptools code it vendors) is removed:
 # Trivy flagged CVE-2025-47273 in pip's vendored setuptools; not shipping a package manager fixes the class.
 
-FROM cgr.dev/chainguard/python:latest@sha256:f522a16f34c8aa60f831e6476e396ef3951830a1b9059d19bc531a544d0f1579
+FROM cgr.dev/chainguard/python:latest@sha256:54479ac01996bc9a46d6766cbc7986d7f33f53cd57b1d50fba7b288ee7f06a2d
 LABEL org.opencontainers.image.title="payments-api" \
       org.opencontainers.image.vendor="Triorex" \
       org.opencontainers.image.licenses="MIT"
